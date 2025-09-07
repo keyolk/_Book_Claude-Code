@@ -176,6 +176,31 @@ services:
     depends_on:
       - rabbitmq
 
+  # Frontend Applications
+  web-app:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: shopping-mall-web
+    ports:
+      - '3100:3100'
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - api-gateway
+
+  admin-app:
+    build:
+      context: .
+      dockerfile: apps/admin/Dockerfile
+    container_name: shopping-mall-admin
+    ports:
+      - '3200:3200'
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - api-gateway
+
 volumes:
   postgres_data:
   mongodb_data:
