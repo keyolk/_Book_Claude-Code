@@ -1,40 +1,28 @@
-import { Request, Response, NextFunction } from 'express';
-import { logger } from '../utils/logger';
-
-export interface AppError extends Error {
-  statusCode?: number;
-  isOperational?: boolean;
-}
+import { Request, Response, NextFunction } from 'express'
+import { logger } from '../utils/logger'
 
 export const errorHandler = (
-  err: AppError,
+  err: any,
   req: Request,
   res: Response,
   next: NextFunction
-): void => {
-  const statusCode = err.statusCode || 500;
-  const message = err.message || 'Internal Server Error';
+) => {
+  logger.error('Error occurred:', {
+    error: err.message,
+    stack: err.stack || 'No stack trace available',
+    url: req.url,
+    method: req.method,
+  })
 
-  // Log error
-  logger.error(`${statusCode} - ${message} - ${req.originalUrl} - ${req.method} - ${req.ip}`);
-  logger.error(err.stack);
-
-  // Development vs Production error response
-  const errorResponse: any = {
-    success: false,
-    message,
-  };
-
-  if (process.env.NODE_ENV === 'development') {
-    errorResponse.stack = err.stack;
+  if (res.headersSent) {
+    return next(err)
   }
 
-  res.status(statusCode).json(errorResponse);
-};
-
-export const createError = (message: string, statusCode = 500): AppError => {
-  const error: AppError = new Error(message);
-  error.statusCode = statusCode;
-  error.isOperational = true;
-  return error;
-};
+  res.status(err.status || 500).json({
+    success: false,
+    error: process.env.NODE_ENV === 'production' 
+      ? '서버 오류가 발생했습니다.' 
+      : err.message,
+    ...(process.env.NODE_ENV !== 'production' && { stack: err.stack }),
+  })
+}

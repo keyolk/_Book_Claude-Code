@@ -1,0 +1,36 @@
+const ERROR_CODES = {
+    // Authentication errors (AUTH_xxx)
+    AUTH_INVALID_CREDENTIALS: 'AUTH_001',
+    AUTH_TOKEN_MISSING: 'AUTH_002',
+    AUTH_TOKEN_INVALID: 'AUTH_003',
+    AUTH_TOKEN_EXPIRED: 'AUTH_004',
+    AUTH_UNAUTHORIZED: 'AUTH_005',
+
+    // Validation errors (VAL_xxx)
+    VAL_REQUIRED_FIELD: 'VAL_001',
+    VAL_INVALID_EMAIL: 'VAL_002',
+    VAL_INVALID_PASSWORD: 'VAL_003',
+    VAL_INVALID_NAME: 'VAL_004',
+    VAL_VALIDATION_FAILED: 'VAL_005',
+
+    // User errors (USER_xxx)
+    USER_NOT_FOUND: 'USER_001',
+    USER_EMAIL_EXISTS: 'USER_002',
+    USER_CREATION_FAILED: 'USER_003',
+    USER_UPDATE_FAILED: 'USER_004',
+
+    // Database errors (DB_xxx)
+    DB_CONNECTION_FAILED: 'DB_001',
+    DB_QUERY_FAILED: 'DB_002',
+    DB_TRANSACTION_FAILED: 'DB_003',
+
+    // External service errors (EXT_xxx)
+    EXT_EMAIL_SERVICE_FAILED: 'EXT_001',
+    EXT_HASH_SERVICE_FAILED: 'EXT_002',
+
+    // System errors (SYS_xxx)
+    SYS_INTERNAL_ERROR: 'SYS_001',
+    SYS_SERVICE_UNAVAILABLE: 'SYS_002'
+};
+
+module.exports = ERROR_CODES;

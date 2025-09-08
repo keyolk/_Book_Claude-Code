@@ -38,65 +38,73 @@ SmallBiz Manager는 소상공인들의 일상적인 업무를 효율적으로 �
 - **Vercel** - 프론트엔드 배포
 - **Railway/Render** - 백엔드 배포
 
-## 🚀 빠른 시작
+## 🚀 바로 실행하기 (스크립트 없이)
+
+### ✅ 준비 완료 상태
+
+모든 개발 환경이 구축되어 있어 바로 실행할 수 있습니다!
+
+- ✅ Frontend & Backend 코드 및 패키지 설치 완료
+- ✅ PostgreSQL & Redis 컨테이너 실행 중
+- ✅ 데이터베이스 스키마 및 테스트 데이터 준비 완료
+
+### 🔧 바로 실행하는 방법
+
+#### 1. 백엔드 서버 실행
+```bash
+cd backend
+npm run dev
+```
+→ 서버가 http://localhost:5000 에서 실행됩니다
+
+#### 2. 프론트엔드 서버 실행 (새 터미널)
+```bash
+cd frontend
+npm run dev
+```
+→ 웹앱이 http://localhost:3000 에서 자동으로 열립니다
+
+#### 3. 로그인하기
+```
+이메일: admin@test.com
+비밀번호: password123
+```
+
+### 📱 접속 주소
+- **웹 애플리케이션**: http://localhost:3000
+- **백엔드 API**: http://localhost:5000
+- **API 상태 확인**: http://localhost:5000/health
+- **Prisma Studio**: `cd backend && npm run db:studio`
+
+---
+
+## 🔄 추가 설정 (필요시)
 
 ### 사전 요구사항
 
 - Node.js (>= 18.0.0)
-- npm (>= 8.0.0)
-- PostgreSQL (>= 13)
+- Docker & Docker Compose
 - Git
 
-### 1. 저장소 클론
+### 저장소 클론 (처음 설치하는 경우)
 
 ```bash
 git clone https://github.com/your-username/smallbiz-manager.git
 cd smallbiz-manager
 ```
 
-### 2. 자동 설정 (권장)
+### 개발 환경 재초기화 (문제 발생시)
 
 ```bash
-# 전체 환경 자동 설정
-chmod +x setup.sh
-./setup.sh
+# 데이터베이스 재시작
+docker-compose down -v
+docker-compose up -d postgres redis
 
-# 디렉터리 구조 생성
-chmod +x create-structure.sh  
-./create-structure.sh
-```
-
-### 3. 수동 설정
-
-#### Frontend 설정
-
-```bash
-cd frontend
-npm install
-cp .env.example .env.local
-# .env.local 파일 수정
-npm run dev
-```
-
-#### Backend 설정
-
-```bash
+# 잠시 기다린 후 스키마 재설정
+sleep 10
 cd backend
-npm install
-cp .env.example .env
-# .env 파일 수정 (데이터베이스 URL 등)
-npm run db:push
-npm run dev
-```
-
-### 4. Docker로 실행 (선택사항)
-
-```bash
-# 개발 환경 전체 실행
-docker-compose up -d
-
-# 특정 서비스만 실행
-docker-compose up postgres redis
+npx prisma db push
+npx prisma db seed
 ```
 
 ## 📁 프로젝트 구조
@@ -127,48 +135,64 @@ smallbiz-manager/
 └── docker-compose.yml       # Docker 설정
 ```
 
-## 🔧 개발 가이드
+## 🔧 개발 명령어
 
-### 코드 품질
+### 📊 개발 서버 실행
 
 ```bash
-# 코드 린팅
-npm run lint
+# 백엔드 서버
+cd backend
+npm run dev          # 개발 서버 (nodemon + ts-node)
+npm run build        # TypeScript 컴파일
+npm start            # 프로덕션 실행
 
-# 코드 포맷팅
-npm run format
-
-# 타입 체크
-npm run type-check
+# 프론트엔드 서버  
+cd frontend
+npm run dev          # Vite 개발 서버
+npm run build        # 프로덕션 빌드
+npm run preview      # 빌드 미리보기
 ```
 
-### 테스팅
+### 🗄️ 데이터베이스 관리
 
 ```bash
-# 단위 테스트
-npm run test
-
-# 테스트 커버리지
-npm run test:coverage
-
-# 테스트 실행 (watch 모드)
-npm run test:watch
+cd backend
+npm run db:studio    # Prisma Studio GUI 실행
+npm run db:push      # 스키마를 DB에 동기화
+npm run db:migrate   # 마이그레이션 생성 및 실행
+npm run db:seed      # 테스트 데이터 시드
+npm run db:generate  # Prisma 클라이언트 재생성
 ```
 
-### 데이터베이스 관리
+### 🧪 테스트 및 품질 관리
 
 ```bash
-# Prisma Studio 실행
-npm run db:studio
+# 테스트
+npm run test         # Jest 테스트 실행
+npm run test:watch   # Jest watch 모드
+npm run test:coverage # 커버리지 리포트
 
-# 마이그레이션 생성
-npm run db:migrate
+# 코드 품질
+npm run lint         # ESLint 실행
+npm run type-check   # TypeScript 타입 체크
+npm run format       # Prettier 포맷팅 (frontend만)
+npm run format:check # 포맷팅 검사 (frontend만)
+```
 
-# 데이터베이스 초기화
-npm run db:push
+### 🐳 Docker 관리
 
-# 시드 데이터 실행
-npm run db:seed
+```bash
+# 전체 환경 실행
+docker-compose up -d
+
+# 개별 서비스 실행
+docker-compose up -d postgres redis
+
+# 로그 확인
+docker-compose logs -f [service-name]
+
+# 환경 초기화 (볼륨 포함)
+docker-compose down -v
 ```
 
 ## 🚢 배포
@@ -211,27 +235,47 @@ npm run db:seed
 
 ## 📝 API 문서
 
-### 인증 엔드포인트
+### 현재 구현된 API
 
+#### 인증 엔드포인트
 ```http
-POST /api/auth/login
-POST /api/auth/register  
-GET  /api/auth/profile
-POST /api/auth/refresh
+POST /api/auth/login     # 로그인 (구현 완료)
+GET  /api/auth/profile   # 프로필 조회 (구현 완료)
+GET  /health            # 서버 상태 확인
 ```
 
-### 매출 관리 엔드포인트
-
+#### 매출 관리 엔드포인트
 ```http
-GET    /api/sales
-POST   /api/sales
-GET    /api/sales/:id
-PUT    /api/sales/:id
-DELETE /api/sales/:id
-GET    /api/sales/stats
+GET  /api/sales         # 매출 목록 조회 (Mock 데이터)
+POST /api/sales         # 매출 등록 (Mock)
+GET  /api/sales/stats   # 매출 통계 (Mock 데이터)
 ```
+
+#### 테스트 데이터
+- 관리자 계정: admin@test.com / password123
+- 테스트 고객: 김철수, 이영희
+- 매출 데이터: 3건의 샘플 매출 데이터
+- 재고 데이터: 아메리카노, 샌드위치, 쿠키
 
 [전체 API 문서](./docs/API.md) 참고
+
+## 🔍 구현된 기능 상세
+
+### ✅ 완료된 기능
+- **JWT 기반 인증 시스템** - 로그인/로그아웃, 토큰 관리
+- **Material-UI 대시보드** - 반응형 UI, 통계 카드
+- **Zustand 상태 관리** - 사용자 인증 상태 관리
+- **Prisma ORM 통합** - PostgreSQL 연동, 타입 안전성
+- **Docker 개발환경** - PostgreSQL, Redis 컨테이너
+- **테스트 데이터 시드** - 즉시 테스트 가능한 샘플 데이터
+
+### 🚧 개발 예정 기능
+- [ ] 실제 매출 데이터 CRUD 구현
+- [ ] 재고 관리 시스템
+- [ ] 고객 관리 기능
+- [ ] 차트 및 분석 대시보드
+- [ ] PWA 기능 (오프라인 지원)
+- [ ] 알림 시스템
 
 ## 🐛 트러블슈팅
 
@@ -240,11 +284,12 @@ GET    /api/sales/stats
 #### 1. 데이터베이스 연결 오류
 
 ```bash
-# PostgreSQL 서비스 상태 확인
-sudo service postgresql status
+# Docker 컨테이너 상태 확인
+docker-compose ps
 
-# 데이터베이스 URL 확인
-echo $DATABASE_URL
+# 데이터베이스 재시작
+docker-compose down -v
+docker-compose up -d postgres redis
 ```
 
 #### 2. 포트 충돌 오류
@@ -258,25 +303,14 @@ lsof -i :5000  # 백엔드
 kill -9 <PID>
 ```
 
-#### 3. 패키지 설치 오류
+#### 3. Prisma 관련 오류
 
 ```bash
-# npm 캐시 클리어
-npm cache clean --force
-
-# node_modules 재설치
-rm -rf node_modules package-lock.json
-npm install
-```
-
-#### 4. TypeScript 오류
-
-```bash
-# TypeScript 버전 확인
-npx tsc --version
-
-# 타입 정의 재생성
-npm run db:generate  # Prisma 타입
+# Prisma 클라이언트 재생성
+cd backend
+npm run db:generate
+npm run db:push
+npm run db:seed
 ```
 
 ## 📄 라이선스

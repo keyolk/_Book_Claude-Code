@@ -9,17 +9,17 @@ app.use(cors());
 app.use(express.json());
 
 app.use('/api/users', createProxyMiddleware({
-  target: 'http://localhost:3001',
+  target: process.env.NODE_ENV === 'production' ? 'http://user-service:3001' : 'http://localhost:3001',
   changeOrigin: true
 }));
 
 app.use('/api/products', createProxyMiddleware({
-  target: 'http://localhost:3002',
+  target: process.env.NODE_ENV === 'production' ? 'http://product-service:3002' : 'http://localhost:3002',
   changeOrigin: true
 }));
 
 app.use('/api/orders', createProxyMiddleware({
-  target: 'http://localhost:3003',
+  target: process.env.NODE_ENV === 'production' ? 'http://order-service:3003' : 'http://localhost:3003',
   changeOrigin: true
 }));
 

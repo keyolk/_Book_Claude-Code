@@ -10,41 +10,18 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum UserRole {
-  OWNER
-  EMPLOYEE
-  ADMIN
-}
-
-enum SaleStatus {
-  COMPLETED
-  PENDING
-  CANCELLED
-}
-
-enum ReservationStatus {
-  CONFIRMED
-  PENDING
-  CANCELLED
-  COMPLETED
-}
-
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
   password  String
   name      String
-  phone     String?
-  role      UserRole @default(OWNER)
+  role      Role     @default(USER)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // Relations
-  sales        Sale[]
-  customers    Customer[]
-  inventory    InventoryItem[]
-  tasks        Task[]
-  reservations Reservation[]
+  sales     Sale[]
+  customers Customer[]
+  inventory InventoryItem[]
 
   @@map("users")
 }
@@ -54,32 +31,28 @@ model Customer {
   name      String
   email     String?
   phone     String?
-  birthday  DateTime?
   address   String?
   notes     String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  // Relations
   userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id])
   sales  Sale[]
 
   @@map("customers")
 }
 
 model Sale {
-  id          String     @id @default(cuid())
-  amount      Decimal    @db.Decimal(10, 2)
-  date        DateTime
+  id          String   @id @default(cuid())
+  amount      Decimal  @db.Decimal(10, 2)
   description String?
-  status      SaleStatus @default(COMPLETED)
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
-  // Relations
   userId     String
-  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user       User      @relation(fields: [userId], references: [id])
   customerId String?
   customer   Customer? @relation(fields: [customerId], references: [id])
 
@@ -87,54 +60,23 @@ model Sale {
 }
 
 model InventoryItem {
-  id          String   @id @default(cuid())
+  id          String  @id @default(cuid())
   name        String
-  quantity    Int
-  minQuantity Int      @default(0)
-  price       Decimal? @db.Decimal(10, 2)
-  unit        String?
   description String?
+  quantity    Int     @default(0)
+  minStock    Int     @default(5)
+  price       Decimal @db.Decimal(10, 2)
+  category    String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  // Relations
   userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id])
 
   @@map("inventory_items")
 }
 
-model Task {
-  id          String    @id @default(cuid())
-  title       String
-  description String?
-  completed   Boolean   @default(false)
-  dueDate     DateTime?
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-
-  // Relations
-  userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@map("tasks")
-}
-
-model Reservation {
-  id          String            @id @default(cuid())
-  customerName String
-  customerPhone String
-  date        DateTime
-  duration    Int // minutes
-  service     String
-  notes       String?
-  status      ReservationStatus @default(PENDING)
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
-
-  // Relations
-  userId String
-  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@map("reservations")
+enum Role {
+  USER
+  ADMIN
 }

@@ -1,53 +1,47 @@
-import fs from 'fs';
-import path from 'path';
+interface LogLevel {
+  INFO: 'info'
+  ERROR: 'error'
+  WARN: 'warn'
+  DEBUG: 'debug'
+}
 
-const logDir = path.join(process.cwd(), 'logs');
-if (!fs.existsSync(logDir)) {
-  fs.mkdirSync(logDir, { recursive: true });
+const LOG_LEVELS: LogLevel = {
+  INFO: 'info',
+  ERROR: 'error',
+  WARN: 'warn',
+  DEBUG: 'debug'
 }
 
 class Logger {
-  private formatMessage(level: string, message: string): string {
-    const timestamp = new Date().toISOString();
-    return `[${timestamp}] ${level.toUpperCase()}: ${message}`;
-  }
-
-  private writeToFile(message: string, level: string = 'info'): void {
-    const filename = `${new Date().toISOString().split('T')[0]}.log`;
-    const filepath = path.join(logDir, filename);
+  private log(level: keyof LogLevel, message: string, meta?: any) {
+    const timestamp = new Date().toISOString()
+    const logData = {
+      timestamp,
+      level,
+      message,
+      ...(meta && { meta })
+    }
     
-    fs.appendFile(filepath, message + '\n', (err) => {
-      if (err) {
-        console.error('Failed to write to log file:', err);
-      }
-    });
+    console.log(JSON.stringify(logData, null, 2))
   }
 
-  info(message: string): void {
-    const formattedMessage = this.formatMessage('info', message);
-    console.log(formattedMessage);
-    this.writeToFile(formattedMessage, 'info');
+  info(message: string, meta?: any) {
+    this.log('INFO', message, meta)
   }
 
-  error(message: string): void {
-    const formattedMessage = this.formatMessage('error', message);
-    console.error(formattedMessage);
-    this.writeToFile(formattedMessage, 'error');
+  error(message: string, meta?: any) {
+    this.log('ERROR', message, meta)
   }
 
-  warn(message: string): void {
-    const formattedMessage = this.formatMessage('warn', message);
-    console.warn(formattedMessage);
-    this.writeToFile(formattedMessage, 'warn');
+  warn(message: string, meta?: any) {
+    this.log('WARN', message, meta)
   }
 
-  debug(message: string): void {
+  debug(message: string, meta?: any) {
     if (process.env.NODE_ENV === 'development') {
-      const formattedMessage = this.formatMessage('debug', message);
-      console.log(formattedMessage);
-      this.writeToFile(formattedMessage, 'debug');
+      this.log('DEBUG', message, meta)
     }
   }
 }
 
-export const logger = new Logger();
+export const logger = new Logger()

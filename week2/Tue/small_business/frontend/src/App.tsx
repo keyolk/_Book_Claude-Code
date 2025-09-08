@@ -1,176 +1,40 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { ThemeProvider, CssBaseline, createTheme } from '@mui/material';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { LocalizationProvider } from '@mui/x-date-pickers';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
-import { ko } from 'date-fns/locale';
-
-import { MainLayout } from '@components/layout/MainLayout';
-import { LoginPage } from '@pages/auth/LoginPage';
-import { RegisterPage } from '@pages/auth/RegisterPage';
-import { DashboardPage } from '@pages/dashboard/DashboardPage';
-import { SalesPage } from '@pages/sales/SalesPage';
-import { CustomersPage } from '@pages/customers/CustomersPage';
-import { InventoryPage } from '@pages/inventory/InventoryPage';
-import { TasksPage } from '@pages/tasks/TasksPage';
-import { SettingsPage } from '@pages/settings/SettingsPage';
-
-import { useAuthStore } from '@stores/authStore';
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: 1,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
-
-const theme = createTheme({
-  palette: {
-    primary: {
-      main: '#1976d2',
-    },
-    secondary: {
-      main: '#dc004e',
-    },
-  },
-  typography: {
-    fontFamily: [
-      'Pretendard',
-      '-apple-system',
-      'BlinkMacSystemFont',
-      'system-ui',
-      'Roboto',
-      'sans-serif',
-    ].join(','),
-  },
-});
-
-const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { user, token } = useAuthStore();
-  
-  if (!token || !user) {
-    return <Navigate to="/login" replace />;
-  }
-  
-  return <>{children}</>;
-};
-
-const PublicRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { user, token } = useAuthStore();
-  
-  if (token && user) {
-    return <Navigate to="/dashboard" replace />;
-  }
-  
-  return <>{children}</>;
-};
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { Container, AppBar, Toolbar, Typography, Box } from '@mui/material'
+import { useAuthStore } from './stores/authStore'
+import LoginPage from './pages/LoginPage'
+import DashboardPage from './pages/DashboardPage'
+import SalesPage from './pages/SalesPage'
+import InventoryPage from './pages/InventoryPage'
+import CustomersPage from './pages/CustomersPage'
 
 function App() {
-  const { checkAuth } = useAuthStore();
+  const { token } = useAuthStore()
 
-  useEffect(() => {
-    checkAuth();
-  }, [checkAuth]);
+  if (!token) {
+    return <LoginPage />
+  }
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <ThemeProvider theme={theme}>
-        <LocalizationProvider dateAdapter={AdapterDateFns} adapterLocale={ko}>
-          <CssBaseline />
-          <Router>
-            <Routes>
-              {/* Public Routes */}
-              <Route 
-                path="/login" 
-                element={
-                  <PublicRoute>
-                    <LoginPage />
-                  </PublicRoute>
-                } 
-              />
-              <Route 
-                path="/register" 
-                element={
-                  <PublicRoute>
-                    <RegisterPage />
-                  </PublicRoute>
-                } 
-              />
-
-              {/* Protected Routes */}
-              <Route 
-                path="/dashboard" 
-                element={
-                  <ProtectedRoute>
-                    <MainLayout>
-                      <DashboardPage />
-                    </MainLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/sales" 
-                element={
-                  <ProtectedRoute>
-                    <MainLayout>
-                      <SalesPage />
-                    </MainLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/customers" 
-                element={
-                  <ProtectedRoute>
-                    <MainLayout>
-                      <CustomersPage />
-                    </MainLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/inventory" 
-                element={
-                  <ProtectedRoute>
-                    <MainLayout>
-                      <InventoryPage />
-                    </MainLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/tasks" 
-                element={
-                  <ProtectedRoute>
-                    <MainLayout>
-                      <TasksPage />
-                    </MainLayout>
-                  </ProtectedRoute>
-                } 
-              />
-              <Route 
-                path="/settings" 
-                element={
-                  <ProtectedRoute>
-                    <MainLayout>
-                      <SettingsPage />
-                    </MainLayout>
-                  </ProtectedRoute>
-                } 
-              />
-
-              {/* Default redirect */}
-              <Route path="/" element={<Navigate to="/dashboard" replace />} />
-              <Route path="*" element={<Navigate to="/dashboard" replace />} />
-            </Routes>
-          </Router>
-        </LocalizationProvider>
-      </ThemeProvider>
-    </QueryClientProvider>
-  );
+    <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <AppBar position="static">
+        <Toolbar>
+          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+            SmallBiz Manager
+          </Typography>
+        </Toolbar>
+      </AppBar>
+      
+      <Container maxWidth="lg" sx={{ mt: 2, flex: 1 }}>
+        <Routes>
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/sales" element={<SalesPage />} />
+          <Route path="/inventory" element={<InventoryPage />} />
+          <Route path="/customers" element={<CustomersPage />} />
+        </Routes>
+      </Container>
+    </Box>
+  )
 }
 
-export default App;
+export default App

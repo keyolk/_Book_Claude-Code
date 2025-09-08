@@ -1,0 +1,392 @@
+[
+  {
+    "timestamp": "2025-08-09T12:01:57.914Z",
+    "passRate": "92.61",
+    "totalTests": 48,
+    "failedTests": 3,
+    "coverage": {
+      "statements": 78,
+      "branches": 83,
+      "functions": 83,
+      "lines": 93
+    },
+    "totalTime": 5335
+  },
+  {
+    "timestamp": "2025-08-10T12:01:57.914Z",
+    "passRate": "93.00",
+    "totalTests": 51,
+    "failedTests": 3,
+    "coverage": {
+      "statements": 90,
+      "branches": 73,
+      "functions": 89,
+      "lines": 86
+    },
+    "totalTime": 5110
+  },
+  {
+    "timestamp": "2025-08-11T12:01:57.914Z",
+    "passRate": "88.75",
+    "totalTests": 49,
+    "failedTests": 5,
+    "coverage": {
+      "statements": 81,
+      "branches": 84,
+      "functions": 87,
+      "lines": 89
+    },
+    "totalTime": 5964
+  },
+  {
+    "timestamp": "2025-08-12T12:01:57.914Z",
+    "passRate": "94.11",
+    "totalTests": 48,
+    "failedTests": 2,
+    "coverage": {
+      "statements": 94,
+      "branches": 86,
+      "functions": 84,
+      "lines": 93
+    },
+    "totalTime": 7859
+  },
+  {
+    "timestamp": "2025-08-13T12:01:57.914Z",
+    "passRate": "92.85",
+    "totalTests": 48,
+    "failedTests": 3,
+    "coverage": {
+      "statements": 79,
+      "branches": 71,
+      "functions": 87,
+      "lines": 94
+    },
+    "totalTime": 6868
+  },
+  {
+    "timestamp": "2025-08-14T12:01:57.914Z",
+    "passRate": "91.15",
+    "totalTests": 54,
+    "failedTests": 4,
+    "coverage": {
+      "statements": 82,
+      "branches": 81,
+      "functions": 83,
+      "lines": 85
+    },
+    "totalTime": 5196
+  },
+  {
+    "timestamp": "2025-08-15T12:01:57.914Z",
+    "passRate": "88.34",
+    "totalTests": 51,
+    "failedTests": 5,
+    "coverage": {
+      "statements": 94,
+      "branches": 72,
+      "functions": 93,
+      "lines": 92
+    },
+    "totalTime": 6490
+  },
+  {
+    "timestamp": "2025-08-16T12:01:57.914Z",
+    "passRate": "86.21",
+    "totalTests": 46,
+    "failedTests": 6,
+    "coverage": {
+      "statements": 87,
+      "branches": 75,
+      "functions": 83,
+      "lines": 84
+    },
+    "totalTime": 6192
+  },
+  {
+    "timestamp": "2025-08-17T12:01:57.914Z",
+    "passRate": "94.35",
+    "totalTests": 49,
+    "failedTests": 2,
+    "coverage": {
+      "statements": 92,
+      "branches": 88,
+      "functions": 83,
+      "lines": 88
+    },
+    "totalTime": 5898
+  },
+  {
+    "timestamp": "2025-08-18T12:01:57.914Z",
+    "passRate": "94.86",
+    "totalTests": 50,
+    "failedTests": 2,
+    "coverage": {
+      "statements": 88,
+      "branches": 88,
+      "functions": 83,
+      "lines": 88
+    },
+    "totalTime": 7759
+  },
+  {
+    "timestamp": "2025-08-19T12:01:57.914Z",
+    "passRate": "93.31",
+    "totalTests": 48,
+    "failedTests": 3,
+    "coverage": {
+      "statements": 88,
+      "branches": 76,
+      "functions": 86,
+      "lines": 91
+    },
+    "totalTime": 6272
+  },
+  {
+    "timestamp": "2025-08-20T12:01:57.914Z",
+    "passRate": "88.70",
+    "totalTests": 50,
+    "failedTests": 5,
+    "coverage": {
+      "statements": 94,
+      "branches": 86,
+      "functions": 89,
+      "lines": 79
+    },
+    "totalTime": 6516
+  },
+  {
+    "timestamp": "2025-08-21T12:01:57.914Z",
+    "passRate": "91.15",
+    "totalTests": 50,
+    "failedTests": 4,
+    "coverage": {
+      "statements": 85,
+      "branches": 85,
+      "functions": 85,
+      "lines": 87
+    },
+    "totalTime": 6764
+  },
+  {
+    "timestamp": "2025-08-22T12:01:57.914Z",
+    "passRate": "89.99",
+    "totalTests": 49,
+    "failedTests": 4,
+    "coverage": {
+      "statements": 91,
+      "branches": 86,
+      "functions": 83,
+      "lines": 91
+    },
+    "totalTime": 7743
+  },
+  {
+    "timestamp": "2025-08-23T12:01:57.914Z",
+    "passRate": "94.30",
+    "totalTests": 47,
+    "failedTests": 2,
+    "coverage": {
+      "statements": 81,
+      "branches": 76,
+      "functions": 90,
+      "lines": 91
+    },
+    "totalTime": 7440
+  },
+  {
+    "timestamp": "2025-08-24T12:01:57.914Z",
+    "passRate": "88.00",
+    "totalTests": 51,
+    "failedTests": 6,
+    "coverage": {
+      "statements": 94,
+      "branches": 71,
+      "functions": 85,
+      "lines": 89
+    },
+    "totalTime": 7960
+  },
+  {
+    "timestamp": "2025-08-25T12:01:57.914Z",
+    "passRate": "93.45",
+    "totalTests": 50,
+    "failedTests": 3,
+    "coverage": {
+      "statements": 84,
+      "branches": 75,
+      "functions": 94,
+      "lines": 89
+    },
+    "totalTime": 7115
+  },
+  {
+    "timestamp": "2025-08-26T12:01:57.914Z",
+    "passRate": "90.56",
+    "totalTests": 49,
+    "failedTests": 4,
+    "coverage": {
+      "statements": 90,
+      "branches": 82,
+      "functions": 93,
+      "lines": 89
+    },
+    "totalTime": 5083
+  },
+  {
+    "timestamp": "2025-08-27T12:01:57.914Z",
+    "passRate": "86.97",
+    "totalTests": 52,
+    "failedTests": 6,
+    "coverage": {
+      "statements": 85,
+      "branches": 71,
+      "functions": 88,
+      "lines": 87
+    },
+    "totalTime": 7822
+  },
+  {
+    "timestamp": "2025-08-28T12:01:57.914Z",
+    "passRate": "87.40",
+    "totalTests": 48,
+    "failedTests": 6,
+    "coverage": {
+      "statements": 85,
+      "branches": 81,
+      "functions": 91,
+      "lines": 82
+    },
+    "totalTime": 7015
+  },
+  {
+    "timestamp": "2025-08-29T12:01:57.914Z",
+    "passRate": "88.78",
+    "totalTests": 51,
+    "failedTests": 5,
+    "coverage": {
+      "statements": 88,
+      "branches": 76,
+      "functions": 80,
+      "lines": 90
+    },
+    "totalTime": 5840
+  },
+  {
+    "timestamp": "2025-08-30T12:01:57.914Z",
+    "passRate": "91.51",
+    "totalTests": 49,
+    "failedTests": 4,
+    "coverage": {
+      "statements": 76,
+      "branches": 83,
+      "functions": 91,
+      "lines": 89
+    },
+    "totalTime": 6315
+  },
+  {
+    "timestamp": "2025-08-31T12:01:57.914Z",
+    "passRate": "87.02",
+    "totalTests": 53,
+    "failedTests": 6,
+    "coverage": {
+      "statements": 92,
+      "branches": 75,
+      "functions": 82,
+      "lines": 88
+    },
+    "totalTime": 7584
+  },
+  {
+    "timestamp": "2025-09-01T12:01:57.914Z",
+    "passRate": "92.81",
+    "totalTests": 50,
+    "failedTests": 3,
+    "coverage": {
+      "statements": 85,
+      "branches": 81,
+      "functions": 88,
+      "lines": 88
+    },
+    "totalTime": 7011
+  },
+  {
+    "timestamp": "2025-09-02T12:01:57.914Z",
+    "passRate": "90.95",
+    "totalTests": 52,
+    "failedTests": 4,
+    "coverage": {
+      "statements": 84,
+      "branches": 80,
+      "functions": 93,
+      "lines": 90
+    },
+    "totalTime": 7214
+  },
+  {
+    "timestamp": "2025-09-03T12:01:57.914Z",
+    "passRate": "86.98",
+    "totalTests": 46,
+    "failedTests": 5,
+    "coverage": {
+      "statements": 86,
+      "branches": 88,
+      "functions": 94,
+      "lines": 87
+    },
+    "totalTime": 6568
+  },
+  {
+    "timestamp": "2025-09-04T12:01:57.914Z",
+    "passRate": "92.77",
+    "totalTests": 53,
+    "failedTests": 3,
+    "coverage": {
+      "statements": 93,
+      "branches": 83,
+      "functions": 90,
+      "lines": 82
+    },
+    "totalTime": 7100
+  },
+  {
+    "timestamp": "2025-09-05T12:01:57.914Z",
+    "passRate": "88.32",
+    "totalTests": 46,
+    "failedTests": 5,
+    "coverage": {
+      "statements": 79,
+      "branches": 83,
+      "functions": 93,
+      "lines": 93
+    },
+    "totalTime": 7668
+  },
+  {
+    "timestamp": "2025-09-06T12:01:57.914Z",
+    "passRate": "85.71",
+    "totalTests": 52,
+    "failedTests": 7,
+    "coverage": {
+      "statements": 80,
+      "branches": 85,
+      "functions": 94,
+      "lines": 82
+    },
+    "totalTime": 5668
+  },
+  {
+    "timestamp": "2025-09-07T12:01:57.914Z",
+    "passRate": "92.47",
+    "totalTests": 50,
+    "failedTests": 3,
+    "coverage": {
+      "statements": 92,
+      "branches": 73,
+      "functions": 81,
+      "lines": 91
+    },
+    "totalTime": 7952
+  }
+]
